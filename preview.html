@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Receitas — Precificapão</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥖</text></svg>"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}body{font-family:'Inter',system-ui,sans-serif;background:#F5F0EB;color:#1A1A1A;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}button{cursor:pointer;border:none;background:none;font:inherit}input,select,textarea{font:inherit}
+:root{
+  --primary:#FF5E1A;--secondary:#FFCE00;--accent:#7C3AED;
+  --success:#22C55E;--danger:#EF4444;--warning:#F59E0B;
+  --bg:#FFFAF5;--bg-card:#FFFFFF;--border:#F0E8DF;
+  --text:#1A1A1A;--text-muted:#6B7280;--text-light:#9CA3AF;
+  --app-bg:#F5F0EB;--sidebar-bg:#1A1A1A;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow-md:0 4px 16px rgba(0,0,0,.10);--shadow-lg:0 8px 32px rgba(0,0,0,.14);
+  --shadow-color:0 8px 32px rgba(255,94,26,.25);
+  --grad-btn:linear-gradient(135deg,#FF5E1A,#E04800);
+  --radius-sm:6px;--radius-md:12px;--radius-lg:20px;--radius-xl:32px;--radius-full:9999px;--transition:.2s ease;
+}
+/* layout */
+.app-layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.app-main{display:flex;flex-direction:column;min-height:100vh}
+/* sidebar */
+.sidebar{background:var(--sidebar-bg);display:flex;flex-direction:column;padding:1.5rem 0;height:100vh;position:sticky;top:0;overflow-y:auto}
+.sb-brand{display:flex;align-items:center;gap:10px;padding:0 1.25rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.08);font-size:1.1rem;font-weight:800;color:#fff}
+.sb-brand span{color:var(--primary)}
+.sb-sec{padding:1.25rem 0 .5rem}
+.sb-sec-lbl{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3);padding:0 1.25rem;margin-bottom:.35rem}
+.sb-nav{display:flex;flex-direction:column;gap:2px;padding:0 .75rem}
+.sb-link{display:flex;align-items:center;gap:.75rem;padding:.65rem .75rem;border-radius:var(--radius-md);font-size:.88rem;font-weight:500;color:rgba(255,255,255,.6);transition:all var(--transition)}
+.sb-link:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.9)}
+.sb-link.active{background:var(--primary);color:#fff;font-weight:600}
+.sb-badge{margin-left:auto;background:var(--danger);color:#fff;font-size:.65rem;font-weight:700;padding:2px 6px;border-radius:var(--radius-full)}
+.sb-link.active .sb-badge{background:rgba(255,255,255,.25)}
+.sb-footer{margin-top:auto;padding:1rem .75rem 0;border-top:1px solid rgba(255,255,255,.08)}
+.sb-user{display:flex;align-items:center;gap:.75rem;padding:.65rem .75rem;border-radius:var(--radius-md);cursor:pointer}
+.sb-user:hover{background:rgba(255,255,255,.07)}
+.sb-avatar{width:32px;height:32px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;flex-shrink:0}
+/* topbar */
+.topbar{height:64px;background:var(--bg-card);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 2rem;gap:1rem;position:sticky;top:0;z-index:40}
+.tb-bc{display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--text-muted);flex:1}
+.tb-bc a{color:var(--text-muted)}
+.tb-bc a:hover{color:var(--primary)}
+.tb-bc-cur{font-weight:600;color:var(--text)}
+/* content */
+.app-content{flex:1;padding:2rem;max-width:1200px;width:100%}
+/* page header */
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.75rem;flex-wrap:wrap}
+.ph-title{font-size:1.5rem;font-weight:800;color:var(--text);margin-bottom:.2rem}
+.ph-sub{font-size:.88rem;color:var(--text-muted)}
+.ph-actions{display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+/* stats */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.75rem}
+.stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem}
+.stat-icon{font-size:1.3rem;margin-bottom:4px}
+.stat-val{font-size:1.5rem;font-weight:800;color:var(--text);line-height:1}
+.stat-lbl{font-size:.78rem;color:var(--text-muted);font-weight:500;margin-top:3px}
+.sc-primary{border-left:3px solid var(--primary)}
+.sc-success{border-left:3px solid var(--success)}
+.sc-warning{border-left:3px solid var(--warning)}
+.sc-gray{border-left:3px solid var(--text-light)}
+/* toolbar */
+.toolbar{display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem;flex-wrap:wrap}
+.tb-search{flex:1;min-width:200px;position:relative}
+.tb-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.9rem;opacity:.45;pointer-events:none}
+.tb-search input{width:100%;padding:.6rem 1rem .6rem 2.4rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);font-size:.88rem;color:var(--text);outline:none;transition:border-color var(--transition)}
+.tb-search input:focus{border-color:var(--primary)}
+.tb-search input::placeholder{color:var(--text-light)}
+.tb-filters{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.filter-pill{padding:.42rem .9rem;border-radius:var(--radius-full);font-size:.78rem;font-weight:600;border:1.5px solid var(--border);background:var(--bg-card);color:var(--text-muted);cursor:pointer;transition:all var(--transition);white-space:nowrap}
+.filter-pill:hover{border-color:var(--primary);color:var(--primary)}
+.filter-pill.active{background:var(--primary);border-color:var(--primary);color:#fff}
+/* receitas grid */
+.receitas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.receita-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;cursor:pointer;transition:all var(--transition);display:flex;flex-direction:column;gap:.75rem}
+.receita-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:rgba(255,94,26,.2)}
+.rc-header{display:flex;align-items:center;justify-content:space-between}
+.rc-cat{font-size:.75rem;font-weight:600;color:var(--text-muted)}
+.rc-status{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:var(--radius-full)}
+.rc-nome{font-size:1rem;font-weight:700;color:var(--text)}
+.rc-rend{font-size:.75rem;color:var(--text-muted)}
+.rc-nums{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;padding:.75rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.rc-num-lbl{font-size:.7rem;color:var(--text-muted);margin-bottom:2px}
+.rc-num-val{font-size:.85rem;font-weight:700;color:var(--text)}
+.rc-footer{display:flex;align-items:center;justify-content:space-between}
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.25rem;border-radius:var(--radius-full);font-weight:600;font-size:.88rem;transition:all var(--transition);cursor:pointer;border:none}
+.btn-primary{background:var(--grad-btn);color:#fff;box-shadow:var(--shadow-color)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 32px rgba(255,94,26,.35)}
+.btn-outline{border:1.5px solid var(--border)!important;color:var(--text-muted);background:var(--bg-card)}
+.btn-outline:hover{border-color:var(--primary)!important;color:var(--primary)}
+.btn-ghost{color:var(--text-muted);background:transparent}
+.btn-ghost:hover{background:var(--border);border-radius:var(--radius-md)}
+.btn-danger{background:#EF4444;color:#fff}
+.btn-danger:hover{background:#DC2626}
+.btn-ia{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1rem;border-radius:var(--radius-full);font-size:.82rem;font-weight:600;background:linear-gradient(135deg,#EDE9FE,#F3E8FF);color:#5B21B6;border:1.5px solid #DDD6FE;cursor:pointer;transition:all var(--transition)}
+.btn-ia:hover{background:linear-gradient(135deg,#DDD6FE,#E9D5FF);transform:translateY(-1px)}
+/* row actions */
+.row-actions{display:flex;align-items:center;gap:.35rem}
+.row-btn{width:28px;height:28px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;cursor:pointer;font-size:.85rem;color:var(--text-muted);transition:all var(--transition)}
+.row-btn:hover{background:var(--border);color:var(--text)}
+.row-btn.delete:hover{background:#FEE2E2;color:var(--danger);border-color:#FECACA}
+.row-btn.edit:hover{background:#EFF6FF;color:#3B82F6;border-color:#BFDBFE}
+/* drawer */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.drawer-overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:100%;max-width:580px;background:var(--bg-card);z-index:160;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
+.drawer.open{transform:translateX(0)}
+.drawer-header{padding:1.25rem 1.75rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.drawer-title{font-size:1.1rem;font-weight:700}
+.drawer-body{flex:1;overflow-y:auto;padding:1.5rem 1.75rem;display:flex;flex-direction:column;gap:1.5rem}
+.drawer-footer{padding:1.25rem 1.75rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:.75rem;flex-shrink:0}
+/* form */
+.fsec-title{font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:.85rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.fgrid.g3{grid-template-columns:1fr 1fr 1fr}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg.full{grid-column:1/-1}
+.flbl{font-size:.78rem;font-weight:600;color:var(--text)}
+.flbl .opt{font-weight:400;color:var(--text-muted)}
+.fi{padding:.65rem .85rem;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius-md);font-size:.88rem;color:var(--text);outline:none;transition:border-color var(--transition),box-shadow var(--transition);width:100%}
+.fi:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(255,94,26,.1)}
+.fi.error{border-color:var(--danger)}
+.fsel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .85rem center;padding-right:2.25rem}
+.ferr{font-size:.74rem;color:var(--danger);display:none}
+.ferr.show{display:block}
+/* tabela ingredientes no form */
+.ing-table-wrap{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden}
+.ing-table{width:100%;border-collapse:collapse;font-size:.83rem}
+.ing-table thead th{padding:.55rem .5rem;background:var(--app-bg);text-align:left;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);border-bottom:1px solid var(--border)}
+.ing-table tbody tr{border-bottom:1px solid var(--border)}
+.ing-table tbody tr:last-child{border-bottom:none}
+.ing-table .fi{padding:.5rem .6rem;font-size:.83rem;background:var(--bg-card)}
+.ing-table select.fi{min-width:140px}
+.ing-table input.fi{width:72px}
+/* painel de cálculo */
+.calc-panel{background:linear-gradient(135deg,#FFF7EE,#FFF0FC);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
+.calc-panel-title{font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.85rem}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem}
+.calc-item{display:flex;flex-direction:column;gap:3px}
+.calc-lbl{font-size:.7rem;color:var(--text-muted);font-weight:500}
+.calc-val{font-size:1rem;font-weight:800;color:var(--text)}
+.calc-status-pill{display:inline-block;padding:5px 14px;border-radius:var(--radius-full);font-size:.8rem;font-weight:700;margin-top:.75rem}
+/* modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:200;padding:1rem;opacity:0;pointer-events:none;transition:opacity var(--transition)}
+.modal-overlay.show{opacity:1;pointer-events:auto}
+.modal{background:var(--bg-card);border-radius:var(--radius-xl);padding:2rem;width:100%;transform:translateY(16px) scale(.97);transition:transform var(--transition);box-shadow:var(--shadow-lg)}
+.modal-overlay.show .modal{transform:translateY(0) scale(1)}
+.modal-title{font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+.modal-desc{font-size:.88rem;color:var(--text-muted);margin-bottom:1.5rem;line-height:1.6}
+.modal-actions{display:flex;justify-content:flex-end;gap:.75rem;margin-top:1.5rem}
+/* detalhe */
+.det-modal{max-width:600px}
+.det-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.det-nome{font-size:1.3rem;font-weight:800}
+.det-meta{display:flex;align-items:center;gap:.5rem;margin-top:.35rem;flex-wrap:wrap}
+.det-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:.75rem 0}
+.det-table th{padding:.55rem .75rem;text-align:left;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);background:var(--app-bg);border-bottom:1px solid var(--border)}
+.det-table td{padding:.65rem .75rem;border-bottom:1px solid var(--border)}
+.det-table tr:last-child td{border-bottom:none}
+.det-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;margin:.75rem 0}
+.det-num{background:var(--bg);border-radius:var(--radius-md);padding:.75rem}
+.det-num-lbl{font-size:.72rem;color:var(--text-muted);margin-bottom:3px}
+.det-num-val{font-size:1rem;font-weight:800;color:var(--text)}
+.det-notas{background:var(--bg);border-radius:var(--radius-md);padding:.85rem;font-size:.85rem;color:var(--text-muted);line-height:1.6;margin-top:.75rem}
+/* toast */
+.app-toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--text);color:#fff;padding:.85rem 1.25rem;border-radius:var(--radius-md);font-size:.87rem;font-weight:500;display:flex;align-items:center;gap:.6rem;box-shadow:var(--shadow-lg);transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);z-index:999}
+.app-toast.show{transform:translateY(0);opacity:1}
+.app-toast.success{background:var(--success)}
+.app-toast.error{background:var(--danger)}
+/* empty */
+.empty-state{text-align:center;padding:3.5rem 1.25rem}
+.empty-icon{font-size:2.5rem;margin-bottom:.75rem}
+.empty-title{font-size:1rem;font-weight:600;color:var(--text);margin-bottom:.4rem}
+.empty-desc{font-size:.85rem;color:var(--text-muted);margin-bottom:1.25rem}
+/* modal IA */
+.ia-modal{max-width:460px}
+.ia-upload{border:2px dashed var(--border);border-radius:var(--radius-lg);padding:2rem;text-align:center;margin:1rem 0;cursor:pointer;transition:border-color var(--transition)}
+.ia-upload:hover{border-color:var(--accent)}
+/* util */
+.hidden{display:none}
+.divider-label{font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.07em;margin:.25rem 0 .75rem;padding-top:.5rem;border-top:1px solid var(--border)}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/scripts/supabase.client.js"></script>
+<script src="/scripts/auth.guard.js"></script>
+</head>
+<body>
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <a href="#" class="sb-brand">🥖 Precifica<span>pão</span></a>
+    <div class="sb-sec">
+      <p class="sb-sec-lbl">Menu</p>
+      <nav class="sb-nav">
+        <a href="#" class="sb-link"><span>📊</span> Dashboard</a>
+        <a href="#" class="sb-link active"><span>📋</span> Receitas <span class="sb-badge" id="badge-receitas">0</span></a>
+        <a href="../ingredientes/preview.html" class="sb-link"><span>📦</span> Ingredientes</a>
+        <a href="#" class="sb-link"><span>🔔</span> Alertas <span class="sb-badge" id="badge-alertas">0</span></a>
+      </nav>
+    </div>
+    <div class="sb-sec">
+      <p class="sb-sec-lbl">Conta</p>
+      <nav class="sb-nav"><a href="#" class="sb-link"><span>⚙️</span> Configurações</a></nav>
+    </div>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar">PD</div>
+        <div>
+          <div style="font-size:.82rem;font-weight:600;color:rgba(255,255,255,.85)" id="sb-nome">Minha Padaria</div>
+          <div style="font-size:.7rem;color:rgba(255,255,255,.4)">Administrador</div>
+        </div>
+      </div>
+    </div>
+      <button onclick="window.ppaoLogout?.()" style="display:flex;align-items:center;gap:.5rem;width:100%;padding:.5rem .75rem;border-radius:8px;font-size:.78rem;color:rgba(255,255,255,.4);background:transparent;border:none;cursor:pointer;margin-top:.25rem;transition:all .2s" onmouseover="this.style.color='rgba(255,255,255,.8)'" onmouseout="this.style.color='rgba(255,255,255,.4)'">↩ Sair da conta</button>
+    
+  </aside>
+
+  <!-- MAIN -->
+  <div class="app-main">
+    <header class="topbar">
+      <div class="tb-bc">
+        <a href="#">App</a><span style="opacity:.4">›</span>
+        <span class="tb-bc-cur">Receitas</span>
+      </div>
+    </header>
+
+    <div class="app-content">
+      <!-- Page header -->
+      <div class="page-header">
+        <div>
+          <h1 class="ph-title">📋 Receitas</h1>
+          <p class="ph-sub">Cadastre, calcule e acompanhe a rentabilidade de cada produto</p>
+        </div>
+        <div class="ph-actions">
+          <button class="btn-ia" id="btn-nova-ia">📷 Ler foto do caderno</button>
+          <button class="btn btn-primary" id="btn-nova-receita">+ Nova receita</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-strip">
+        <div class="stat-card sc-primary"><div class="stat-icon">📋</div><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">Total de receitas</div></div>
+        <div class="stat-card sc-success"><div class="stat-icon">✅</div><div class="stat-val" id="stat-ok">0</div><div class="stat-lbl">Com margem saudável</div></div>
+        <div class="stat-card sc-warning"><div class="stat-icon">⚠️</div><div class="stat-val" id="stat-alertas">0</div><div class="stat-lbl">Em alerta ou crítico</div></div>
+        <div class="stat-card sc-gray"><div class="stat-icon">💤</div><div class="stat-val" id="stat-sem-preco">0</div><div class="stat-lbl">Sem preço definido</div></div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="tb-search"><span class="tb-search-icon">🔍</span><input type="text" id="busca-input" placeholder="Buscar receita..."/></div>
+        <div class="tb-filters">
+          <button class="filter-pill active" data-cat="todos">Todos</button>
+          <button class="filter-pill" data-cat="pao">🍞 Pão</button>
+          <button class="filter-pill" data-cat="bolo">🎂 Bolo</button>
+          <button class="filter-pill" data-cat="salgado">🥟 Salgado</button>
+          <button class="filter-pill" data-cat="doce">🍬 Doce</button>
+        </div>
+        <div class="tb-filters">
+          <button class="filter-pill active" data-status="todos" style="background:var(--app-bg)">Status: todos</button>
+          <button class="filter-pill" data-status="ok">✅ Ok</button>
+          <button class="filter-pill" data-status="alerta">⚠️ Alerta</button>
+          <button class="filter-pill" data-status="critico">🔴 Crítico</button>
+          <button class="filter-pill" data-status="sem_preco">💤 Sem preço</button>
+        </div>
+      </div>
+
+      <!-- Grid de receitas -->
+      <div class="receitas-grid" id="receitas-grid"></div>
+
+      <!-- Vazio -->
+      <div id="receitas-vazio" class="empty-state hidden">
+        <div class="empty-icon">📋</div>
+        <div class="empty-title">Nenhuma receita encontrada</div>
+        <div class="empty-desc">Ajuste os filtros ou cadastre sua primeira receita.</div>
+        <button class="btn btn-primary" id="btn-nova-receita-empty">+ Cadastrar receita</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DRAWER FORM -->
+<div class="drawer-overlay" id="drawer-overlay"></div>
+<div class="drawer" id="drawer-form">
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="drawer-title">Nova receita</h2>
+    <button class="btn btn-ghost" id="btn-cancelar">✕</button>
+  </div>
+  <div class="drawer-body">
+    <form id="form-receita" novalidate>
+
+      <!-- Básico -->
+      <div>
+        <p class="fsec-title">Informações básicas</p>
+        <div class="fgrid">
+          <div class="fg full">
+            <label class="flbl" for="f-nome-receita">Nome da receita</label>
+            <input type="text" id="f-nome-receita" class="fi" placeholder="Ex: Pão Francês"/>
+            <span class="ferr" id="err-nome-receita">Informe o nome</span>
+          </div>
+          <div class="fg">
+            <label class="flbl" for="f-categoria-receita">Categoria</label>
+            <select id="f-categoria-receita" class="fi fsel">
+              <option value="pao">🍞 Pão</option>
+              <option value="bolo">🎂 Bolo</option>
+              <option value="salgado">🥟 Salgado</option>
+              <option value="doce">🍬 Doce</option>
+              <option value="bebida">🥤 Bebida</option>
+              <option value="outro">🍽️ Outro</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="flbl" for="f-tempo-preparo">Tempo de preparo <span class="opt">(min)</span></label>
+            <input type="number" id="f-tempo-preparo" class="fi" placeholder="Ex: 120" min="0"/>
+          </div>
+        </div>
+        <div class="fgrid" style="margin-top:.85rem">
+          <div class="fg">
+            <label class="flbl" for="f-rendimento">Rendimento</label>
+            <input type="number" id="f-rendimento" class="fi" placeholder="Ex: 20" min="0" step="any"/>
+            <span class="ferr" id="err-rendimento">Informe o rendimento</span>
+          </div>
+          <div class="fg">
+            <label class="flbl" for="f-und-rendimento">Unidade do rendimento</label>
+            <select id="f-und-rendimento" class="fi fsel">
+              <option value="un">Unidades (un)</option>
+              <option value="kg">Quilograma (kg)</option>
+              <option value="g">Grama (g)</option>
+              <option value="porcao">Porções</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ingredientes -->
+      <div>
+        <p class="fsec-title">
+          Ingredientes
+          <div style="display:flex;gap:.5rem">
+            <button type="button" class="btn-ia" id="btn-ia" style="font-size:.75rem;padding:.35rem .75rem">📷 IA — ler foto</button>
+            <button type="button" class="btn btn-outline" id="btn-add-ing" style="font-size:.78rem;padding:.35rem .85rem;border-radius:var(--radius-full)">+ Adicionar</button>
+          </div>
+        </p>
+        <div class="ing-table-wrap">
+          <table class="ing-table">
+            <thead><tr><th>Ingrediente</th><th>Qtd</th><th>Und</th><th>Custo</th><th></th></tr></thead>
+            <tbody id="ing-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cálculo ao vivo -->
+      <div class="calc-panel">
+        <p class="calc-panel-title">🧮 Cálculo ao vivo</p>
+        <div class="calc-grid">
+          <div class="calc-item"><span class="calc-lbl">Custo total</span><span class="calc-val" id="calc-custo-total">—</span></div>
+          <div class="calc-item"><span class="calc-lbl">Custo / unidade</span><span class="calc-val" id="calc-custo-und">—</span></div>
+          <div class="calc-item"><span class="calc-lbl">Rendimento</span><span class="calc-val" id="calc-rendimento">—</span></div>
+        </div>
+      </div>
+
+      <!-- Precificação -->
+      <div>
+        <p class="fsec-title">Precificação</p>
+        <div class="fgrid">
+          <div class="fg">
+            <label class="flbl" for="f-preco-venda">Preço de venda (R$) <span class="opt">(opcional)</span></label>
+            <input type="number" id="f-preco-venda" class="fi" placeholder="Ex: 0,85" min="0" step="0.01"/>
+          </div>
+          <div class="fg" style="justify-content:flex-end">
+            <span class="calc-lbl" style="margin-bottom:5px">Status do produto</span>
+            <span class="calc-status-pill" id="calc-status" style="background:#F9FAFB;color:#9CA3AF">💤 Sem preço</span>
+          </div>
+        </div>
+        <div class="calc-grid" style="margin-top:.85rem">
+          <div class="calc-item"><span class="calc-lbl">Margem bruta</span><span class="calc-val" id="calc-margem" style="color:var(--text-light)">—</span></div>
+          <div class="calc-item"><span class="calc-lbl">Markup</span><span class="calc-val" id="calc-markup">—</span></div>
+          <div class="calc-item"><span class="calc-lbl">Preço sugerido</span><span class="calc-val" id="calc-preco-sugerido" style="color:var(--primary)">—</span></div>
+        </div>
+      </div>
+
+      <!-- Notas -->
+      <div>
+        <p class="fsec-title">Modo de preparo / observações <span style="font-weight:400;color:var(--text-muted)">(opcional)</span></p>
+        <textarea id="f-notas" class="fi" rows="3" placeholder="Descreva o modo de preparo, temperatura do forno, dicas..." style="resize:vertical"></textarea>
+      </div>
+
+    </form>
+  </div>
+  <div class="drawer-footer">
+    <button type="button" class="btn btn-outline" id="btn-cancelar2">Cancelar</button>
+    <button type="button" class="btn btn-primary" id="btn-submit"><span id="btn-submit-label">💾 Salvar receita</span></button>
+  </div>
+</div>
+
+<!-- MODAL: DETALHE -->
+<div class="modal-overlay" id="modal-detalhe">
+  <div class="modal det-modal">
+    <div class="det-header">
+      <div>
+        <h2 class="det-nome" id="det-nome">—</h2>
+        <div class="det-meta">
+          <span id="det-cat" style="font-size:.78rem;font-weight:600;color:var(--text-muted)"></span>
+          <span id="det-status"></span>
+        </div>
+      </div>
+      <button class="btn btn-ghost" id="btn-fechar-detalhe">✕</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.75rem">
+      <div><span style="font-size:.75rem;color:var(--text-muted)">Rendimento: </span><strong id="det-rendimento">—</strong></div>
+      <div><span style="font-size:.75rem;color:var(--text-muted)">Preparo: </span><strong id="det-tempo">—</strong></div>
+    </div>
+
+    <p class="divider-label">Ingredientes e custos</p>
+    <table class="det-table">
+      <thead><tr><th>Ingrediente</th><th style="text-align:right">Quantidade</th><th style="text-align:right">Custo</th></tr></thead>
+      <tbody id="det-ing-rows"></tbody>
+    </table>
+
+    <p class="divider-label">Resultado financeiro</p>
+    <div class="det-grid">
+      <div class="det-num"><div class="det-num-lbl">Custo total</div><div class="det-num-val" id="det-custo-total">—</div></div>
+      <div class="det-num"><div class="det-num-lbl">Custo / unidade</div><div class="det-num-val" id="det-custo-und">—</div></div>
+      <div class="det-num"><div class="det-num-lbl">Preço de venda</div><div class="det-num-val" id="det-preco-venda">—</div></div>
+      <div class="det-num"><div class="det-num-lbl">Margem bruta</div><div class="det-num-val" id="det-margem" style="color:var(--success)">—</div></div>
+      <div class="det-num"><div class="det-num-lbl">Markup</div><div class="det-num-val" id="det-markup">—</div></div>
+      <div class="det-num"><div class="det-num-lbl">Preço sugerido</div><div class="det-num-val" id="det-sugerido" style="color:var(--primary)">—</div></div>
+    </div>
+
+    <p class="divider-label">Observações</p>
+    <div class="det-notas" id="det-notas">—</div>
+
+    <div class="modal-actions">
+      <button class="btn btn-outline" id="btn-fechar-detalhe2">Fechar</button>
+      <button class="btn btn-primary" id="det-edit-btn">✏️ Editar receita</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: REMOVER -->
+<div class="modal-overlay" id="modal-remover">
+  <div class="modal" style="max-width:400px">
+    <h3 class="modal-title">🗑️ Remover receita</h3>
+    <p class="modal-desc">Tem certeza que deseja remover <strong id="modal-remover-nome"></strong>? Esta ação não pode ser desfeita.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" id="btn-modal-cancelar">Cancelar</button>
+      <button class="btn btn-danger" id="btn-modal-confirmar">Remover</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: IA -->
+<div class="modal-overlay" id="modal-ia">
+  <div class="modal ia-modal">
+    <h3 class="modal-title">📷 IA — Leitura de foto do caderno</h3>
+    <p class="modal-desc">Tire uma foto da sua receita escrita no caderno. A IA vai identificar os ingredientes, quantidades e modo de preparo automaticamente.</p>
+    <div class="ia-upload" id="ia-upload-area">
+      <div style="font-size:2.5rem;margin-bottom:.75rem">📷</div>
+      <div style="font-weight:600;margin-bottom:.35rem">Clique para enviar a foto</div>
+      <div style="font-size:.82rem;color:var(--text-muted)">JPG, PNG ou HEIC — até 10 MB</div>
+      <input type="file" accept="image/*" style="display:none" id="ia-file-input"/>
+    </div>
+    <div style="background:#EDE9FE;border-radius:var(--radius-md);padding:.85rem;font-size:.82rem;color:#5B21B6;display:flex;gap:.5rem">
+      <span>🤖</span>
+      <span>Esta funcionalidade usa a <strong>API do Claude</strong> para interpretar a foto. Disponível a partir do plano <strong>Pro</strong>.</span>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" id="btn-fechar-ia">Fechar</button>
+      <button class="btn btn-primary" style="background:linear-gradient(135deg,#7C3AED,#5B21B6);box-shadow:0 8px 24px rgba(124,58,237,.3)" onclick="toast('🚧 Integração com IA em desenvolvimento!','')">Analisar foto</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-toast" id="app-toast"></div>
+
+<script>
+/* ===== STORAGE ===== */
+const Storage=(()=>{
+  const K={i:'ppao_ingredientes',r:'ppao_receitas',c:'ppao_config'};
+  const id=()=>Date.now()+'_'+Math.random().toString(36).slice(2,9);
+  const now=()=>new Date().toISOString();
+  const rd=(k,d=[])=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}};
+  const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+  const Config={get(){return rd(K.c,{nomePadaria:'Minha Padaria',metaCMV:30,markupPadrao:3,margemMinimaAlerta:20,margemCritica:10})},salvar(d){wr(K.c,{...Config.get(),...d})}};
+  const Ingredientes={
+    listar(){return rd(K.i)},
+    buscarPorId(id_){return rd(K.i).find(i=>i.id===id_)??null},
+    criar(d){const l=rd(K.i);const cpu=d.precoEmbalagem/d.qtdEmbalagem;const n={id:id(),nome:d.nome.trim(),unidade:d.unidade,precoEmbalagem:+d.precoEmbalagem,qtdEmbalagem:+d.qtdEmbalagem,custoPorUnidade:+cpu.toFixed(6),fornecedor:d.fornecedor||'',categoria:d.categoria||'outro',createdAt:now(),updatedAt:now()};l.push(n);wr(K.i,l);return n},
+  };
+  const Receitas={
+    listar(){return rd(K.r)},
+    buscarPorId(id_){return rd(K.r).find(r=>r.id===id_)??null},
+    criar(d){const l=rd(K.r);const n={id:id(),nome:d.nome.trim(),categoria:d.categoria||'outro',rendimento:+d.rendimento,unidadeRendimento:d.unidadeRendimento||'un',ingredientes:d.ingredientes||[],tempoPreparo:+d.tempoPreparo||0,notas:d.notas||'',precoVenda:+d.precoVenda||0,custoTotal:0,custoPorUnidade:0,margemBruta:0,markup:0,precoSugerido:0,precoMinimo:0,status:'sem_preco',origemIA:false,createdAt:now(),updatedAt:now()};l.push(n);wr(K.r,l);return n},
+    atualizar(id_,d){const l=rd(K.r);const i=l.findIndex(r=>r.id===id_);if(i===-1)return null;l[i]={...l[i],...d,updatedAt:now()};wr(K.r,l);return l[i]},
+    remover(id_){wr(K.r,rd(K.r).filter(r=>r.id!==id_))},
+    salvarCalc(id_,c){return Receitas.atualizar(id_,c)},
+  };
+  const Demo={
+    ok(){return rd(K.i).length>0},
+    popular(){
+      if(Demo.ok())return;
+      const f=Ingredientes.criar({nome:'Farinha de Trigo',unidade:'g',precoEmbalagem:5.90,qtdEmbalagem:1000,categoria:'seco',fornecedor:'Moinho Certo'});
+      const a=Ingredientes.criar({nome:'Açúcar Refinado',unidade:'g',precoEmbalagem:4.50,qtdEmbalagem:1000,categoria:'seco',fornecedor:''});
+      const s=Ingredientes.criar({nome:'Sal',unidade:'g',precoEmbalagem:1.80,qtdEmbalagem:1000,categoria:'seco',fornecedor:''});
+      const fe=Ingredientes.criar({nome:'Fermento Biológico',unidade:'g',precoEmbalagem:3.50,qtdEmbalagem:100,categoria:'seco',fornecedor:''});
+      const ma=Ingredientes.criar({nome:'Manteiga',unidade:'g',precoEmbalagem:14.90,qtdEmbalagem:500,categoria:'laticinio',fornecedor:''});
+      const ov=Ingredientes.criar({nome:'Ovo',unidade:'un',precoEmbalagem:18.90,qtdEmbalagem:30,categoria:'outro',fornecedor:''});
+      const le=Ingredientes.criar({nome:'Leite Integral',unidade:'ml',precoEmbalagem:4.50,qtdEmbalagem:1000,categoria:'liquido',fornecedor:''});
+      const ca=Ingredientes.criar({nome:'Cacau em Pó',unidade:'g',precoEmbalagem:18.90,qtdEmbalagem:400,categoria:'seco',fornecedor:''});
+      const ce=Ingredientes.criar({nome:'Cenoura',unidade:'g',precoEmbalagem:3.50,qtdEmbalagem:1000,categoria:'outro',fornecedor:''});
+      const ol=Ingredientes.criar({nome:'Óleo de Soja',unidade:'ml',precoEmbalagem:6.90,qtdEmbalagem:900,categoria:'liquido',fornecedor:''});
+      Receitas.criar({nome:'Pão Francês',categoria:'pao',rendimento:20,unidadeRendimento:'un',precoVenda:0.85,tempoPreparo:120,notas:'Assar a 220°C por 18 min. Vaporizar no início.',ingredientes:[{ingredienteId:f.id,quantidade:500,unidade:'g'},{ingredienteId:s.id,quantidade:10,unidade:'g'},{ingredienteId:fe.id,quantidade:15,unidade:'g'}]});
+      Receitas.criar({nome:'Croissant de Manteiga',categoria:'pao',rendimento:12,unidadeRendimento:'un',precoVenda:5.50,tempoPreparo:240,notas:'Laminação com 3 dobras. Assar 200°C por 20 min.',ingredientes:[{ingredienteId:f.id,quantidade:400,unidade:'g'},{ingredienteId:ma.id,quantidade:200,unidade:'g'},{ingredienteId:ov.id,quantidade:2,unidade:'un'},{ingredienteId:le.id,quantidade:150,unidade:'ml'},{ingredienteId:a.id,quantidade:40,unidade:'g'},{ingredienteId:s.id,quantidade:8,unidade:'g'},{ingredienteId:fe.id,quantidade:10,unidade:'g'}]});
+      Receitas.criar({nome:'Bolo de Cenoura',categoria:'bolo',rendimento:10,unidadeRendimento:'porcao',precoVenda:12.00,tempoPreparo:60,notas:'Forno 180°C por 40 min. Cobertura de chocolate.',ingredientes:[{ingredienteId:ce.id,quantidade:300,unidade:'g'},{ingredienteId:ol.id,quantidade:120,unidade:'ml'},{ingredienteId:ov.id,quantidade:3,unidade:'un'},{ingredienteId:a.id,quantidade:250,unidade:'g'},{ingredienteId:f.id,quantidade:240,unidade:'g'},{ingredienteId:ca.id,quantidade:80,unidade:'g'},{ingredienteId:ma.id,quantidade:50,unidade:'g'}]});
+      Receitas.criar({nome:'Pão de Forma',categoria:'pao',rendimento:1,unidadeRendimento:'kg',precoVenda:0,tempoPreparo:150,notas:'Forma 26x10. Assar 180°C por 35 min.',ingredientes:[{ingredienteId:f.id,quantidade:500,unidade:'g'},{ingredienteId:le.id,quantidade:200,unidade:'ml'},{ingredienteId:ma.id,quantidade:40,unidade:'g'},{ingredienteId:a.id,quantidade:30,unidade:'g'},{ingredienteId:s.id,quantidade:10,unidade:'g'},{ingredienteId:fe.id,quantidade:12,unidade:'g'}]});
+      Receitas.criar({nome:'Pão de Queijo',categoria:'salgado',rendimento:30,unidadeRendimento:'un',precoVenda:2.50,tempoPreparo:40,notas:'Polvilho azedo. Assar 200°C por 25 min.',ingredientes:[{ingredienteId:f.id,quantidade:200,unidade:'g'},{ingredienteId:le.id,quantidade:100,unidade:'ml'},{ingredienteId:ov.id,quantidade:2,unidade:'un'}]});
+      Config.salvar({nomePadaria:'Padaria Demonstração'});
+    },
+  };
+  return{Ingredientes,Receitas,Config,Demo};
+})();
+
+/* ===== ENGINE ===== */
+const Engine=(()=>{
+  const conv={kg:1000,g:1,l:1000,ml:1,un:1,porcao:1};
+  function fam(u){return['g','kg'].includes(u)?'p':['ml','l'].includes(u)?'v':'u'}
+  function custoItem(item,ings){
+    const ing=ings.find(i=>i.id===item.ingredienteId);
+    if(!ing)return 0;
+    if(fam(item.unidade)!==fam(ing.unidade))return 0;
+    const qtdBase=item.quantidade*(conv[item.unidade]??1);
+    const ingBase=conv[ing.unidade]??1;
+    return(qtdBase/ingBase)*ing.custoPorUnidade;
+  }
+  function recalc(receita,ings,cfg){
+    const ct=receita.ingredientes.reduce((s,it)=>s+custoItem(it,ings),0);
+    const cpu=receita.rendimento>0?ct/receita.rendimento:0;
+    const mb=receita.precoVenda>0?((receita.precoVenda-cpu)/receita.precoVenda)*100:0;
+    const mk=cpu>0?receita.precoVenda/cpu:0;
+    const ps=cpu*cfg.markupPadrao;
+    const pm=cpu>0?cpu/(1-cfg.margemMinimaAlerta/100):0;
+    let st='sem_preco';
+    if(receita.precoVenda>0){if(mb<cfg.margemCritica)st='critico';else if(mb<cfg.margemMinimaAlerta)st='alerta';else st='ok';}
+    const c={custoTotal:+ct.toFixed(4),custoPorUnidade:+cpu.toFixed(4),margemBruta:+mb.toFixed(2),markup:+mk.toFixed(2),precoSugerido:+ps.toFixed(2),precoMinimo:+pm.toFixed(2),status:st};
+    return Storage.Receitas.salvarCalc(receita.id,c);
+  }
+  function recalcTodas(){
+    const ings=Storage.Ingredientes.listar();
+    const cfg=Storage.Config.get();
+    return Storage.Receitas.listar().map(r=>recalc(r,ings,cfg));
+  }
+  function custoItemLive(ingId,qtd,und,ings){
+    const ing=ings.find(i=>i.id===ingId);
+    if(!ing||!qtd)return 0;
+    if(fam(und)!==fam(ing.unidade))return 0;
+    const qtdBase=qtd*(conv[und]??1);
+    const ingBase=conv[ing.unidade]??1;
+    return(qtdBase/ingBase)*ing.custoPorUnidade;
+  }
+  return{recalc,recalcTodas,custoItemLive};
+})();
+
+/* ===== APP ===== */
+let _filtCat='todos',_filtSt='todos',_busca='',_editId=null;
+const CAT={pao:{e:'🍞',l:'Pão'},bolo:{e:'🎂',l:'Bolo'},salgado:{e:'🥟',l:'Salgado'},doce:{e:'🍬',l:'Doce'},bebida:{e:'🥤',l:'Bebida'},outro:{e:'🍽️',l:'Outro'}};
+const ST={ok:{l:'Ok',c:'#22C55E',bg:'#F0FDF4',e:'✅'},alerta:{l:'Alerta',c:'#F59E0B',bg:'#FFFBEB',e:'⚠️'},critico:{l:'Crítico',c:'#EF4444',bg:'#FEF2F2',e:'🔴'},sem_preco:{l:'Sem preço',c:'#9CA3AF',bg:'#F9FAFB',e:'💤'}};
+const UND={g:'g',kg:'kg',ml:'ml',l:'L',un:'un',porcao:'porção'};
+const R=(v,d=2)=>'R$ '+Number(v||0).toFixed(d).replace('.',',');
+const P=(v)=>Number(v||0).toFixed(1).replace('.',',')+'%';
+const N=(v,d=2)=>Number(v||0).toFixed(d).replace('.',',');
+
+function toast(msg,tipo=''){const el=document.getElementById('app-toast');el.textContent=msg;el.className='app-toast show'+(tipo?' '+tipo:'');setTimeout(()=>el.classList.remove('show'),3400);}
+function setEl(id,v){const el=document.getElementById(id);if(el)el.textContent=v;}
+
+/* --- CÁLCULO AO VIVO --- */
+function recalcForm(){
+  const ings=Storage.Ingredientes.listar();
+  const cfg=Storage.Config.get();
+  const rend=parseFloat(document.getElementById('f-rendimento')?.value||0);
+  const pv=parseFloat(document.getElementById('f-preco-venda')?.value||0);
+  let ct=0;
+  document.querySelectorAll('.ing-row').forEach(row=>{
+    const ingId=row.querySelector('.ing-select')?.value;
+    const qtd=parseFloat(row.querySelector('.ing-qtd')?.value||0);
+    const und=row.querySelector('.ing-und')?.value||'g';
+    const c=Engine.custoItemLive(ingId,qtd,und,ings);
+    const el=row.querySelector('.ing-custo');
+    if(el)el.textContent=c>0?R(c):'—';
+    ct+=c;
+  });
+  const cpu=rend>0?ct/rend:0;
+  const mb=pv>0?((pv-cpu)/pv)*100:0;
+  const mk=cpu>0?pv/cpu:0;
+  const ps=cpu*cfg.markupPadrao;
+  let st='sem_preco';
+  if(pv>0){if(mb<cfg.margemCritica)st='critico';else if(mb<cfg.margemMinimaAlerta)st='alerta';else st='ok';}
+  setEl('calc-custo-total',ct>0?R(ct):'—');
+  setEl('calc-custo-und',cpu>0?R(cpu,4):'—');
+  const undRend=document.getElementById('f-und-rendimento')?.value||'un';
+  setEl('calc-rendimento',rend>0?`${rend} ${UND[undRend]||undRend}`:'—');
+  setEl('calc-preco-sugerido',cpu>0?R(ps):'—');
+  const mEl=document.getElementById('calc-margem');
+  if(mEl){mEl.textContent=pv>0?P(mb):'—';mEl.style.color=st==='ok'?'#22C55E':st==='alerta'?'#F59E0B':st==='critico'?'#EF4444':'#9CA3AF';}
+  setEl('calc-markup',pv>0?N(mk)+'×':'—');
+  const sEl=document.getElementById('calc-status');
+  if(sEl&&ST[st]){sEl.textContent=ST[st].e+' '+ST[st].l;sEl.style.background=ST[st].bg;sEl.style.color=ST[st].c;}
+}
+
+/* --- LINHAS INGREDIENTE --- */
+function ingsOpts(){return Storage.Ingredientes.listar().sort((a,b)=>a.nome.localeCompare(b.nome)).map(i=>`<option value="${i.id}">${i.nome}</option>`).join('');}
+function addLinha(d={}){
+  const tbody=document.getElementById('ing-rows');if(!tbody)return;
+  const tr=document.createElement('tr');tr.className='ing-row';
+  tr.innerHTML=`<td style="padding:.5rem .25rem"><select class="ing-select fi fsel" onchange="onChgIng(this)"><option value="">— ingrediente —</option>${ingsOpts()}</select></td><td style="padding:.5rem .25rem"><input type="number" class="ing-qtd fi" placeholder="0" min="0" step="any" style="width:72px" oninput="recalcForm()"/></td><td style="padding:.5rem .25rem"><select class="ing-und fi fsel" style="width:70px" onchange="recalcForm()"><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="l">L</option><option value="un">un</option></select></td><td style="padding:.5rem .5rem;font-size:.82rem;font-weight:700;color:var(--primary);white-space:nowrap"><span class="ing-custo">—</span></td><td style="padding:.5rem .25rem;text-align:right"><button type="button" class="row-btn delete" onclick="this.closest('.ing-row').remove();recalcForm()">🗑️</button></td>`;
+  tbody.appendChild(tr);
+  if(d.ingredienteId)tr.querySelector('.ing-select').value=d.ingredienteId;
+  if(d.quantidade)tr.querySelector('.ing-qtd').value=d.quantidade;
+  if(d.unidade)tr.querySelector('.ing-und').value=d.unidade;
+  recalcForm();
+}
+function onChgIng(sel){
+  const ing=Storage.Ingredientes.buscarPorId(sel.value);if(!ing)return;
+  const u=sel.closest('.ing-row')?.querySelector('.ing-und');
+  if(u)u.value=['g','kg'].includes(ing.unidade)?'g':['ml','l'].includes(ing.unidade)?'ml':'un';
+  recalcForm();
+}
+
+/* --- BIBLIOTECA --- */
+function renderBibl(){
+  const grid=document.getElementById('receitas-grid');
+  const vazio=document.getElementById('receitas-vazio');
+  let lista=Storage.Receitas.listar();
+  if(_filtCat!=='todos')lista=lista.filter(r=>r.categoria===_filtCat);
+  if(_filtSt!=='todos')lista=lista.filter(r=>r.status===_filtSt);
+  if(_busca){const t=_busca.toLowerCase();lista=lista.filter(r=>r.nome.toLowerCase().includes(t));}
+  lista.sort((a,b)=>a.nome.localeCompare(b.nome));
+  const todas=Storage.Receitas.listar();
+  setEl('stat-total',todas.length);
+  setEl('stat-ok',todas.filter(r=>r.status==='ok').length);
+  setEl('stat-alertas',todas.filter(r=>r.status==='alerta'||r.status==='critico').length);
+  setEl('stat-sem-preco',todas.filter(r=>r.status==='sem_preco').length);
+  setEl('badge-receitas',todas.length);
+  const cfg=Storage.Config.get();
+  const ini=(cfg.nomePadaria||'PD').slice(0,2).toUpperCase();
+  setEl('sb-nome',cfg.nomePadaria||'Minha Padaria');
+  document.getElementById('sb-avatar').textContent=ini;
+  if(!lista.length){grid.innerHTML='';vazio.classList.remove('hidden');return;}
+  vazio.classList.add('hidden');
+  grid.innerHTML=lista.map(r=>{
+    const cat=CAT[r.categoria]||CAT.outro;
+    const st=ST[r.status]||ST.sem_preco;
+    return`<div class="receita-card" onclick="abrirDetalhe('${r.id}')">
+      <div class="rc-header"><span class="rc-cat">${cat.e} ${cat.l}</span><span class="rc-status" style="background:${st.bg};color:${st.cor}">${st.e} ${st.l}</span></div>
+      <div class="rc-nome">${r.nome}</div>
+      <div class="rc-rend">Rendimento: ${r.rendimento} ${UND[r.unidadeRendimento]||r.unidadeRendimento}</div>
+      <div class="rc-nums">
+        <div><div class="rc-num-lbl">Custo/un</div><div class="rc-num-val">${r.custoPorUnidade>0?R(r.custoPorUnidade,4):'—'}</div></div>
+        <div><div class="rc-num-lbl">Preço venda</div><div class="rc-num-val" style="color:${r.precoVenda>0?'var(--text)':'var(--text-light)'}">${r.precoVenda>0?R(r.precoVenda):'Não def.'}</div></div>
+        <div><div class="rc-num-lbl">Margem</div><div class="rc-num-val" style="color:${st.cor};font-weight:800">${r.precoVenda>0&&r.margemBruta?P(r.margemBruta):'—'}</div></div>
+      </div>
+      <div class="rc-footer"><span style="font-size:.75rem;color:var(--text-muted)">${r.ingredientes?.length||0} ingredientes${r.tempoPreparo>0?' · '+r.tempoPreparo+'min':''}</span>
+        <div class="row-actions">
+          <button class="row-btn edit" title="Editar" onclick="event.stopPropagation();abrirEdicao('${r.id}')">✏️</button>
+          <button class="row-btn delete" title="Remover" onclick="event.stopPropagation();abrirModalRemover('${r.id}','${r.nome.replace(/'/g,"\\'")}')">🗑️</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* --- DRAWER --- */
+function abrirForm(){
+  _editId=null;
+  setEl('drawer-title','Nova receita');setEl('btn-submit-label','💾 Salvar receita');
+  document.getElementById('form-receita')?.reset();
+  document.getElementById('ing-rows').innerHTML='';
+  ['calc-custo-total','calc-custo-und','calc-margem','calc-markup','calc-preco-sugerido','calc-rendimento'].forEach(id=>setEl(id,'—'));
+  const sEl=document.getElementById('calc-status');if(sEl){sEl.textContent='💤 Sem preço';sEl.style.background='#F9FAFB';sEl.style.color='#9CA3AF';}
+  addLinha();
+  document.getElementById('drawer-form').classList.add('open');
+  document.getElementById('drawer-overlay').classList.add('show');
+}
+function abrirEdicao(id_){
+  _editId=id_;const r=Storage.Receitas.buscarPorId(id_);if(!r)return;
+  setEl('drawer-title','Editar receita');setEl('btn-submit-label','💾 Atualizar receita');
+  document.getElementById('f-nome-receita').value=r.nome;
+  document.getElementById('f-categoria-receita').value=r.categoria;
+  document.getElementById('f-rendimento').value=r.rendimento;
+  document.getElementById('f-und-rendimento').value=r.unidadeRendimento;
+  document.getElementById('f-tempo-preparo').value=r.tempoPreparo||'';
+  document.getElementById('f-preco-venda').value=r.precoVenda||'';
+  document.getElementById('f-notas').value=r.notas||'';
+  document.getElementById('ing-rows').innerHTML='';
+  (r.ingredientes||[]).forEach(it=>addLinha(it));
+  if(!r.ingredientes?.length)addLinha();
+  recalcForm();
+  document.getElementById('drawer-form').classList.add('open');
+  document.getElementById('drawer-overlay').classList.add('show');
+}
+function fecharForm(){document.getElementById('drawer-form').classList.remove('open');document.getElementById('drawer-overlay').classList.remove('show');}
+
+/* --- SUBMIT --- */
+function submeter(){
+  let ok=true;
+  const nome=document.getElementById('f-nome-receita')?.value?.trim();
+  const rend=parseFloat(document.getElementById('f-rendimento')?.value||0);
+  if(!nome){document.getElementById('f-nome-receita').classList.add('error');document.getElementById('err-nome-receita').classList.add('show');ok=false;}
+  if(!rend||rend<=0){document.getElementById('f-rendimento').classList.add('error');document.getElementById('err-rendimento').classList.add('show');ok=false;}
+  if(!ok){toast('⚠️ Corrija os campos em destaque','error');return;}
+  const ings=[];
+  document.querySelectorAll('.ing-row').forEach(row=>{
+    const ingId=row.querySelector('.ing-select')?.value;
+    const qtd=parseFloat(row.querySelector('.ing-qtd')?.value||0);
+    const und=row.querySelector('.ing-und')?.value||'g';
+    if(ingId&&qtd>0)ings.push({ingredienteId:ingId,quantidade:qtd,unidade:und});
+  });
+  const dados={nome,categoria:document.getElementById('f-categoria-receita')?.value||'outro',rendimento:rend,unidadeRendimento:document.getElementById('f-und-rendimento')?.value||'un',tempoPreparo:parseFloat(document.getElementById('f-tempo-preparo')?.value||0),precoVenda:parseFloat(document.getElementById('f-preco-venda')?.value||0),notas:document.getElementById('f-notas')?.value?.trim()||'',ingredientes:ings};
+  const cfg=Storage.Config.get();const allIngs=Storage.Ingredientes.listar();
+  if(_editId){Storage.Receitas.atualizar(_editId,dados);Engine.recalc(Storage.Receitas.buscarPorId(_editId),allIngs,cfg);toast('✅ Receita atualizada!','success');}
+  else{const n=Storage.Receitas.criar(dados);Engine.recalc(Storage.Receitas.buscarPorId(n.id),allIngs,cfg);toast('✅ Receita cadastrada!','success');}
+  fecharForm();renderBibl();
+}
+
+/* --- DETALHE --- */
+function abrirDetalhe(id_){
+  const r=Storage.Receitas.buscarPorId(id_);if(!r)return;
+  const ings=Storage.Ingredientes.listar();
+  const cat=CAT[r.categoria]||CAT.outro;const st=ST[r.status]||ST.sem_preco;
+  setEl('det-nome',r.nome);
+  document.getElementById('det-cat').textContent=cat.e+' '+cat.l;
+  const stEl=document.getElementById('det-status');
+  stEl.textContent=st.e+' '+st.l;stEl.style.cssText=`background:${st.bg};color:${st.cor};padding:3px 10px;border-radius:9999px;font-size:.78rem;font-weight:700`;
+  setEl('det-rendimento',r.rendimento+' '+(UND[r.unidadeRendimento]||r.unidadeRendimento));
+  setEl('det-tempo',r.tempoPreparo?r.tempoPreparo+' min':'—');
+  const rows=(r.ingredientes||[]).map(it=>{
+    const ing=ings.find(i=>i.id===it.ingredienteId);if(!ing)return'';
+    const c=Engine.custoItemLive(it.ingredienteId,it.quantidade,it.unidade,ings);
+    return`<tr><td>${ing.nome}</td><td style="text-align:right">${N(it.quantidade,it.unidade==='un'?0:2)} ${UND[it.unidade]||it.unidade}</td><td style="text-align:right;color:var(--primary);font-weight:600">${c>0?R(c):'—'}</td></tr>`;
+  }).join('');
+  document.getElementById('det-ing-rows').innerHTML=rows||'<tr><td colspan="3" style="color:var(--text-muted);text-align:center">Sem ingredientes</td></tr>';
+  setEl('det-custo-total',r.custoTotal>0?R(r.custoTotal):'—');
+  setEl('det-custo-und',r.custoPorUnidade>0?R(r.custoPorUnidade,4):'—');
+  setEl('det-preco-venda',r.precoVenda>0?R(r.precoVenda):'Não definido');
+  const mEl=document.getElementById('det-margem');if(mEl){mEl.textContent=r.margemBruta?P(r.margemBruta):'—';mEl.style.color=st.cor;}
+  setEl('det-markup',r.markup?N(r.markup)+'×':'—');
+  setEl('det-sugerido',r.precoSugerido>0?R(r.precoSugerido):'—');
+  setEl('det-notas',r.notas||'Sem observações.');
+  document.getElementById('det-edit-btn').onclick=()=>{document.getElementById('modal-detalhe').classList.remove('show');abrirEdicao(id_);};
+  document.getElementById('modal-detalhe').classList.add('show');
+}
+function fecharDetalhe(){document.getElementById('modal-detalhe').classList.remove('show');}
+
+/* --- MODAL REMOVER --- */
+let _removerId=null;
+function abrirModalRemover(id_,nome){_removerId=id_;document.getElementById('modal-remover-nome').textContent=nome;document.getElementById('modal-remover').classList.add('show');}
+function fecharModalRemover(){document.getElementById('modal-remover').classList.remove('show');}
+function executarRemocao(){Storage.Receitas.remover(_removerId);fecharModalRemover();toast('🗑️ Receita removida.','');renderBibl();}
+
+/* --- EVENTOS --- */
+document.getElementById('btn-nova-receita').addEventListener('click',abrirForm);
+document.getElementById('btn-nova-receita-empty')?.addEventListener('click',abrirForm);
+document.getElementById('btn-nova-ia')?.addEventListener('click',()=>document.getElementById('modal-ia').classList.add('show'));
+document.getElementById('btn-cancelar').addEventListener('click',fecharForm);
+document.getElementById('btn-cancelar2').addEventListener('click',fecharForm);
+document.getElementById('btn-submit').addEventListener('click',submeter);
+document.getElementById('btn-add-ing').addEventListener('click',()=>addLinha());
+document.getElementById('btn-ia').addEventListener('click',()=>document.getElementById('modal-ia').classList.add('show'));
+document.getElementById('btn-fechar-ia').addEventListener('click',()=>document.getElementById('modal-ia').classList.remove('show'));
+document.getElementById('btn-modal-cancelar').addEventListener('click',fecharModalRemover);
+document.getElementById('btn-modal-confirmar').addEventListener('click',executarRemocao);
+document.getElementById('btn-fechar-detalhe').addEventListener('click',fecharDetalhe);
+document.getElementById('btn-fechar-detalhe2').addEventListener('click',fecharDetalhe);
+document.getElementById('drawer-overlay').addEventListener('click',fecharForm);
+['modal-remover','modal-ia','modal-detalhe'].forEach(id=>document.getElementById(id)?.addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.classList.remove('show');}));
+document.getElementById('ia-upload-area')?.addEventListener('click',()=>document.getElementById('ia-file-input').click());
+document.getElementById('busca-input').addEventListener('input',e=>{_busca=e.target.value;renderBibl();});
+document.querySelectorAll('.filter-pill[data-cat]').forEach(p=>p.addEventListener('click',()=>{document.querySelectorAll('.filter-pill[data-cat]').forEach(x=>x.classList.remove('active'));p.classList.add('active');_filtCat=p.dataset.cat;renderBibl();}));
+document.querySelectorAll('.filter-pill[data-status]').forEach(p=>p.addEventListener('click',()=>{document.querySelectorAll('.filter-pill[data-status]').forEach(x=>x.classList.remove('active'));p.classList.add('active');_filtSt=p.dataset.status;renderBibl();}));
+['f-rendimento','f-und-rendimento','f-preco-venda'].forEach(id=>document.getElementById(id)?.addEventListener('input',recalcForm));
+document.querySelectorAll('.fi').forEach(el=>el.addEventListener('input',()=>{el.classList.remove('error');const e=el.id?.replace('f-','err-');if(e)document.getElementById(e)?.classList.remove('show');}));
+
+/* --- INIT --- */
+function _ppaoInit(){Storage.Demo.popular();Engine.recalcTodas();renderBibl();}
+document.addEventListener('ppao:ready',_ppaoInit,{once:true});
+setTimeout(function(){if(!window._ppaoReady){window._ppaoReady=true;document.dispatchEvent(new CustomEvent('ppao:ready'));}},200);
+</script>
+</body>
+</html>
