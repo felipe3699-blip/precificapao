@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Precificapão — Precifique sua padaria com inteligência</title>
+  <meta name="description" content="Calcule o custo real dos seus produtos, defina preços lucrativos e gerencie sua padaria com precisão. Simples, rápido e feito para padeiros." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/global.css" />
+  <link rel="stylesheet" href="styles/landing.css" />
+
+  <!-- Favicon emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥖</text></svg>" />
+</head>
+<body>
+
+  <!-- ============================
+       NAVBAR
+       ============================ -->
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a href="#" class="navbar__logo">
+        <span class="logo-icon">🥖</span>
+        Precifica<span>pão</span>
+      </a>
+
+      <div class="navbar__links">
+        <a href="#features">Funcionalidades</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#precos">Preços</a>
+        <a href="#depoimentos">Depoimentos</a>
+      </div>
+
+      <div class="navbar__cta">
+        <a href="pages/login.html" class="btn btn-ghost">Entrar</a>
+        <a href="pages/login.html#cadastro" class="btn btn-primary">Começar grátis</a>
+      </div>
+
+      <button class="navbar__toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================
+       HERO
+       ============================ -->
+  <section class="hero">
+    <div class="hero__bg">
+      <div class="hero__blob hero__blob--1"></div>
+      <div class="hero__blob hero__blob--2"></div>
+      <div class="hero__blob hero__blob--3"></div>
+    </div>
+
+    <div class="container hero__inner">
+      <!-- Texto -->
+      <div class="hero__content">
+        <div class="hero__badge">
+          <span class="badge badge-primary">🚀 Novo · Versão 1.0</span>
+        </div>
+
+        <h1 class="hero__title">
+          Precifique sua<br>
+          <span class="gradient-text">padaria do jeito certo</span>
+        </h1>
+
+        <p class="hero__subtitle">
+          Calcule o custo real de cada produto, defina preços com margem saudável e pare de perder dinheiro sem saber.
+          Simples, visual e feito para padeiros.
+        </p>
+
+        <div class="hero__actions">
+          <a href="pages/login.html#cadastro" class="btn btn-primary">
+            🎯 Criar conta grátis
+          </a>
+          <a href="#como-funciona" class="btn btn-outline">
+            Ver como funciona
+          </a>
+        </div>
+
+        <div class="hero__social-proof">
+          <div class="hero__avatars">
+            <div class="hero__avatar-placeholder">MO</div>
+            <div class="hero__avatar-placeholder">JP</div>
+            <div class="hero__avatar-placeholder">RS</div>
+            <div class="hero__avatar-placeholder">+</div>
+          </div>
+          <span>
+            <strong style="color: var(--text)">+1.200 padeiros</strong> já usam o Precificapão
+          </span>
+        </div>
+      </div>
+
+      <!-- Visual / Mockup -->
+      <div class="hero__visual">
+        <!-- Floating card 1 -->
+        <div class="hero__float hero__float--1">
+          <span class="hero__float-icon">📈</span>
+          <div>
+            <div style="color: var(--text); font-size: 1rem;">+34% lucro</div>
+            <div style="color: var(--text-muted); font-weight: 400;">este mês</div>
+          </div>
+        </div>
+
+        <!-- App mockup -->
+        <div class="hero__mockup">
+          <div class="mockup__header">
+            <div class="mockup__dot"></div>
+            <div class="mockup__dot"></div>
+            <div class="mockup__dot"></div>
+            <span class="mockup__title">🥖 Precificapão — Dashboard</span>
+          </div>
+
+          <div class="mockup__product">
+            <div class="mockup__product-info">
+              <div class="mockup__product-name">🍞 Pão Francês (kg)</div>
+              <div class="mockup__product-cost">Custo: R$ 3,20</div>
+            </div>
+            <div>
+              <div class="mockup__product-price">R$ 7,90</div>
+            </div>
+            <div class="mockup__product-margin">+59%</div>
+          </div>
+
+          <div class="mockup__product">
+            <div class="mockup__product-info">
+              <div class="mockup__product-name">🥐 Croissant Manteiga</div>
+              <div class="mockup__product-cost">Custo: R$ 1,85</div>
+            </div>
+            <div>
+              <div class="mockup__product-price">R$ 5,50</div>
+            </div>
+            <div class="mockup__product-margin">+65%</div>
+          </div>
+
+          <div class="mockup__product">
+            <div class="mockup__product-info">
+              <div class="mockup__product-name">🎂 Bolo de Cenoura</div>
+              <div class="mockup__product-cost">Custo: R$ 8,40</div>
+            </div>
+            <div>
+              <div class="mockup__product-price">R$ 22,00</div>
+            </div>
+            <div class="mockup__product-margin">+61%</div>
+          </div>
+
+          <div class="mockup__summary">
+            <div class="mockup__stat">
+              <div class="mockup__stat-value" data-target="47" data-suffix=" prod">47 prod</div>
+              <div class="mockup__stat-label">Produtos</div>
+            </div>
+            <div class="mockup__stat">
+              <div class="mockup__stat-value" data-target="62.3" data-suffix="%" data-prefix="">62.3%</div>
+              <div class="mockup__stat-label">Margem média</div>
+            </div>
+            <div class="mockup__stat">
+              <div class="mockup__stat-value" style="color: var(--success)">R$12k</div>
+              <div class="mockup__stat-label">Lucro/mês</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating card 2 -->
+        <div class="hero__float hero__float--2">
+          <span class="hero__float-icon">✅</span>
+          <div>
+            <div style="color: var(--text); font-size: 0.9rem;">Preço atualizado!</div>
+            <div style="color: var(--success); font-weight: 700;">Pão Francês · R$ 7,90</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       LOGOS BAR
+       ============================ -->
+  <div class="logos-bar">
+    <div class="container">
+      <p class="logos-bar__label">Padarias que confiam no Precificapão</p>
+      <div class="logos-bar__track">
+        <span class="logos-bar__logo">🥖 PADARIA DO ZEZÉ</span>
+        <span class="logos-bar__logo">🍞 TRIGO & CIA</span>
+        <span class="logos-bar__logo">🥐 LA BOULANGE</span>
+        <span class="logos-bar__logo">🎂 DOCE FORNO</span>
+        <span class="logos-bar__logo">🥨 AROMA & PÃO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       FEATURES
+       ============================ -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-accent">Funcionalidades</span>
+        <h2 class="mt-md">Tudo que sua padaria precisa<br>em um só lugar</h2>
+        <p>Do cadastro de ingredientes ao preço final: sem planilha, sem complicação.</p>
+      </div>
+
+      <div class="features__grid">
+        <div class="feature-card">
+          <div class="feature-card__icon feature-card__icon--orange">🧮</div>
+          <h3 class="feature-card__title">Cálculo automático de custo</h3>
+          <p class="feature-card__desc">Cadastre seus ingredientes com preço e quantidade. O sistema calcula automaticamente o custo de cada produto com base na receita.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon feature-card__icon--yellow">💰</div>
+          <h3 class="feature-card__title">Precificação inteligente</h3>
+          <p class="feature-card__desc">Defina sua margem de lucro desejada e receba o preço de venda ideal. Inclui mão de obra, despesas fixas e variáveis.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon feature-card__icon--purple">📋</div>
+          <h3 class="feature-card__title">Fichas técnicas completas</h3>
+          <p class="feature-card__desc">Monte fichas técnicas detalhadas de cada receita com rendimento, porcionamento e custo unitário.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon feature-card__icon--green">📊</div>
+          <h3 class="feature-card__title">Relatórios de lucratividade</h3>
+          <p class="feature-card__desc">Veja quais produtos geram mais lucro, quais estão com preço abaixo e tome decisões baseadas em dados reais.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon feature-card__icon--blue">🔔</div>
+          <h3 class="feature-card__title">Alertas de variação de custo</h3>
+          <p class="feature-card__desc">Quando o preço de um ingrediente muda, o sistema recalcula e alerta quais produtos precisam de reajuste.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon feature-card__icon--pink">📱</div>
+          <h3 class="feature-card__title">Acesso de qualquer lugar</h3>
+          <p class="feature-card__desc">Funciona no celular, tablet e computador. Consulte e atualize seus preços de qualquer lugar, a qualquer hora.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       COMO FUNCIONA
+       ============================ -->
+  <section class="section how-it-works" id="como-funciona">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-primary">Como funciona</span>
+        <h2 class="mt-md">Em 4 passos, sua padaria<br>começa a lucrar mais</h2>
+        <p>Sem precisar saber de planilhas, contabilidade ou fórmulas complexas.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step__number">1</div>
+          <h4 class="step__title">Cadastre os ingredientes</h4>
+          <p class="step__desc">Informe o nome, unidade e preço de compra de cada ingrediente que você usa.</p>
+        </div>
+        <div class="step">
+          <div class="step__number">2</div>
+          <h4 class="step__title">Monte suas receitas</h4>
+          <p class="step__desc">Adicione os ingredientes de cada produto com as quantidades exatas da receita.</p>
+        </div>
+        <div class="step">
+          <div class="step__number">3</div>
+          <h4 class="step__title">Defina sua margem</h4>
+          <p class="step__desc">Escolha quanto quer lucrar em cima de cada produto e inclua despesas operacionais.</p>
+        </div>
+        <div class="step">
+          <div class="step__number">4</div>
+          <h4 class="step__title">Venda com lucro!</h4>
+          <p class="step__desc">O sistema calcula o preço ideal e você vende sabendo exatamente o quanto vai ganhar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       PREÇOS
+       ============================ -->
+  <section class="section" id="precos">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-success">Planos e preços</span>
+        <h2 class="mt-md">Invista menos do que uma<br>
+          <span class="highlight">saca de farinha</span> por mês</h2>
+        <p>Escolha o plano ideal para o tamanho da sua operação.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Plano Básico -->
+        <div class="pricing-card">
+          <h3 class="pricing-card__name">Básico</h3>
+          <p class="pricing-card__desc">Para quem está começando a organizar os custos.</p>
+          <div class="pricing-card__price">
+            <span class="pricing-card__currency">R$</span>
+            <span class="pricing-card__amount">0</span>
+            <span class="pricing-card__period">/mês</span>
+          </div>
+          <div class="pricing-card__features">
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              Até 10 produtos cadastrados
+            </div>
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              Cálculo de custo básico
+            </div>
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              1 usuário
+            </div>
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              Suporte por e-mail
+            </div>
+          </div>
+          <a href="pages/login.html#cadastro" class="btn btn-outline" style="width: 100%; justify-content: center;">
+            Começar grátis
+          </a>
+        </div>
+
+        <!-- Plano Pro (destaque) -->
+        <div class="pricing-card pricing-card--featured">
+          <div class="pricing-card__badge">Mais popular</div>
+          <h3 class="pricing-card__name">Pro</h3>
+          <p class="pricing-card__desc" style="color: rgba(255,255,255,.6)">Para padarias que querem crescer com controle total.</p>
+          <div class="pricing-card__price">
+            <span class="pricing-card__currency">R$</span>
+            <span class="pricing-card__amount">49</span>
+            <span class="pricing-card__period">/mês</span>
+          </div>
+          <div class="pricing-card__features">
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              Produtos ilimitados
+            </div>
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              Fichas técnicas completas
+            </div>
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              Relatórios de lucratividade
+            </div>
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              Alertas de variação de custo
+            </div>
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              Até 3 usuários
+            </div>
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              Suporte prioritário
+            </div>
+          </div>
+          <a href="pages/checkout.html" class="btn btn-secondary" style="width: 100%; justify-content: center;">
+            Assinar Pro
+          </a>
+        </div>
+
+        <!-- Plano Empresarial -->
+        <div class="pricing-card">
+          <h3 class="pricing-card__name">Empresarial</h3>
+          <p class="pricing-card__desc">Para redes de padaria e operações maiores.</p>
+          <div class="pricing-card__price">
+            <span class="pricing-card__currency">R$</span>
+            <span class="pricing-card__amount">129</span>
+            <span class="pricing-card__period">/mês</span>
+          </div>
+          <div class="pricing-card__features">
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              Tudo do plano Pro
+            </div>
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              Múltiplas unidades
+            </div>
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              Usuários ilimitados
+            </div>
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              Exportação PDF e Excel
+            </div>
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              API de integração
+            </div>
+            <div class="pricing-feature">
+              <div class="pricing-feature__check">✓</div>
+              Gerente de conta dedicado
+            </div>
+          </div>
+          <a href="pages/checkout.html" class="btn btn-outline" style="width: 100%; justify-content: center;">
+            Falar com vendas
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       DEPOIMENTOS
+       ============================ -->
+  <section class="section testimonials" id="depoimentos">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-primary">Depoimentos</span>
+        <h2 class="mt-md">Quem usa, não para mais</h2>
+        <p>Veja o que os padeiros estão dizendo sobre o Precificapão.</p>
+      </div>
+
+      <div class="testimonials__grid">
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">"Antes eu vendia achando que estava lucrando. Com o Precificapão descobri que 3 dos meus produtos mais vendidos davam prejuízo! Reajustei os preços e em 2 meses o lucro dobrou."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar" style="background: var(--primary)">MO</div>
+            <div>
+              <div class="testimonial-card__name">Marcos Oliveira</div>
+              <div class="testimonial-card__role">Padaria do Marcos · SP</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">"Uso desde o beta e não consigo mais imaginar minha padaria sem ele. A ficha técnica digitalizada me economiza horas toda semana. Recomendo muito!"</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar" style="background: var(--accent)">JB</div>
+            <div>
+              <div class="testimonial-card__name">Juliana Bastos</div>
+              <div class="testimonial-card__role">La Boulange · RJ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">"Quando o preço da farinha subiu, o sistema me alertou quais produtos precisavam de reajuste na hora. Nunca mais fui pego de surpresa com custo fora de controle."</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar" style="background: var(--success)">RS</div>
+            <div>
+              <div class="testimonial-card__name">Rodrigo Santos</div>
+              <div class="testimonial-card__role">Trigo & Cia · MG</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       CTA FINAL
+       ============================ -->
+  <section class="section cta-section">
+    <div class="container">
+      <span class="badge badge-primary" style="background: rgba(255,94,26,.2); margin-bottom: var(--space-lg);">Comece agora</span>
+      <h2>Pronto para parar de<br>adivinhar seus preços?</h2>
+      <p style="font-size: 1.1rem; margin-top: var(--space-md); margin-bottom: var(--space-xl);">
+        Crie sua conta grátis e cadastre seus primeiros produtos hoje mesmo.<br>
+        Sem cartão de crédito, sem complicação.
+      </p>
+      <a href="pages/login.html#cadastro" class="btn btn-primary" style="font-size: 1rem; padding: 1rem 2.5rem;">
+        🥖 Criar minha conta grátis
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================
+       FOOTER
+       ============================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__logo-text">🥖 Precifica<span>pão</span></div>
+          <p>A ferramenta de precificação feita especialmente para padeiros e confeiteiros que querem lucrar de verdade.</p>
+        </div>
+
+        <div>
+          <p class="footer__title">Produto</p>
+          <div class="footer__links">
+            <a href="#features">Funcionalidades</a>
+            <a href="#precos">Preços</a>
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#">Changelog</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer__title">Empresa</p>
+          <div class="footer__links">
+            <a href="#">Sobre nós</a>
+            <a href="#">Blog</a>
+            <a href="#">Carreiras</a>
+            <a href="#">Contato</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer__title">Suporte</p>
+          <div class="footer__links">
+            <a href="#">Central de ajuda</a>
+            <a href="#">Tutoriais</a>
+            <a href="#">Política de privacidade</a>
+            <a href="#">Termos de uso</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2025 Precificapão. Todos os direitos reservados.</span>
+        <span>Feito com 🧡 para os padeiros do Brasil</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="scripts/main.js"></script>
+</body>
+</html>
